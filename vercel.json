@@ -16,5 +16,21 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/koperasi-tani/:path*",
+      "has": [{ "type": "host", "value": "koperasi-tani.vercel.app" }],
+      "missing": [{ "type": "header", "key": "x-oktaa-proxy", "value": "1" }],
+      "destination": "https://web.oktaa.my.id/koperasi-tani/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "koperasi-tani.vercel.app" }],
+      "missing": [{ "type": "header", "key": "x-oktaa-proxy", "value": "1" }],
+      "destination": "https://web.oktaa.my.id/koperasi-tani",
+      "permanent": false
+    }
   ]
 }
